@@ -328,6 +328,88 @@ void mirror(Picture& p, bool horizontal) {
     }
 }
 
+// STEP 4: BORDERS AND FRAMES
+
+// Drawing a Border
+void border(Picture& p, int thickness,
+            unsigned char r, unsigned char g,
+            unsigned char b) {
+
+    if (thickness <= 0) return;
+
+    int y = 0;
+
+    while (y < p.H) {
+
+        int x = 0;
+
+        while (x < p.W) {
+
+            if (x < thickness ||
+                x >= p.W - thickness ||
+                y < thickness ||
+                y >= p.H - thickness) {
+
+                p.pic[y][x][0] = r;
+                p.pic[y][x][1] = g;
+                p.pic[y][x][2] = b;
+            }
+
+            x++;
+        }
+
+        y++;
+    }
+}
+
+// Drawing a Frame
+void frame(Picture& p, int thickness,
+           unsigned char r, unsigned char g,
+           unsigned char b) {
+
+    if (thickness <= 0) return;
+
+    int y = 0;
+
+    while (y < p.H) {
+
+        int x = 0;
+
+        while (x < p.W) {
+
+            bool outer = (
+                x < thickness ||
+                x >= p.W - thickness ||
+                y < thickness ||
+                y >= p.H - thickness
+            );
+
+            bool inner = (
+                x >= thickness * 2 &&
+                x < p.W - thickness * 2 &&
+                y >= thickness * 2 &&
+                y < p.H - thickness * 2
+            );
+
+            bool secondLine = (
+                !outer &&
+                !inner
+            );
+
+            if (outer || secondLine) {
+
+                p.pic[y][x][0] = r;
+                p.pic[y][x][1] = g;
+                p.pic[y][x][2] = b;
+            }
+
+            x++;
+        }
+
+        y++;
+    }
+}
+
 int main() {
 
     img.W = 400;
@@ -358,6 +440,8 @@ int main() {
 
     cout << "S: Scale | W: Stretch | X: Crop\n";
     cout << "M: Horizontal Mirror | V: Vertical Mirror\n";
+
+    cout << "B: Border | F: Frame\n";
 
     cout << "C: Clear Canvas | Q: Quit\n";
 
@@ -424,6 +508,15 @@ int main() {
         if (is_key_pressed('X')) crop(img, 20, 20, 200, 150);
         if (is_key_pressed('M')) mirror(img, true);
         if (is_key_pressed('V')) mirror(img, false);
+
+        // Step 4 keyboard controls
+        if (is_key_pressed('B')) {
+            border(img, 10, 0, 0, 0);
+        }
+
+        if (is_key_pressed('F')) {
+            frame(img, 5, 180, 30, 30);
+        }
 
         // Mouse click for save starting position
         if (is_mouse_left_pressed()) {
