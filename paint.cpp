@@ -1,4 +1,3 @@
-
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
@@ -328,8 +327,6 @@ void mirror(Picture& p, bool horizontal) {
     }
 }
 
-// STEP 4: BORDERS AND FRAMES
-
 // Drawing a Border
 void border(Picture& p, int thickness,
             unsigned char r, unsigned char g,
@@ -410,6 +407,320 @@ void frame(Picture& p, int thickness,
     }
 }
 
+// Drawing Text
+void text(Picture& p, int x, int y, const char message[],
+          int size, unsigned char r,
+          unsigned char g, unsigned char b) {
+
+    if (size <= 0) return;
+
+    int startX = x;
+    int i = 0;
+
+    while (message[i] != '\0') {
+
+        char ch = message[i];
+
+        // Drawing a simple character
+        if (ch != ' ') {
+
+            int row = 0;
+
+            while (row < 7) {
+
+                int col = 0;
+
+                while (col < 5) {
+
+                    bool draw = false;
+
+                    // Drawing the character A
+                    if (ch == 'A') {
+                        if ((row == 0 && col > 0 && col < 4) ||
+                            (row == 3) ||
+                            (col == 0 && row > 0) ||
+                            (col == 4 && row > 0))
+                            draw = true;
+                    }
+
+                    // Drawing the character B
+                    else if (ch == 'B') {
+                        if (col == 0 ||
+                            ((row == 0 || row == 3 || row == 6) &&
+                             col < 4) ||
+                            (col == 4 && row > 0 &&
+                             row < 3) ||
+                            (col == 4 && row > 3 &&
+                             row < 6))
+                            draw = true;
+                    }
+
+                    // Drawing the character C
+                    else if (ch == 'C') {
+                        if (col == 0 ||
+                            row == 0 || row == 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character I
+                    else if (ch == 'I') {
+                        if (row == 0 || row == 6 || col == 2)
+                            draw = true;
+                    }
+
+                    // Drawing the character O
+                    else if (ch == 'O') {
+                        if ((row == 0 || row == 6) &&
+                            col > 0 && col < 4)
+                            draw = true;
+
+                        if ((col == 0 || col == 4) &&
+                            row > 0 && row < 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character L
+                    else if (ch == 'L') {
+                        if (col == 0 || row == 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character T
+                    else if (ch == 'T') {
+                        if (row == 0 || col == 2)
+                            draw = true;
+                    }
+
+                    // Drawing the character E
+                    else if (ch == 'E') {
+                        if (col == 0 || row == 0 ||
+                            row == 3 || row == 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character H
+                    else if (ch == 'H') {
+                        if (col == 0 || col == 4 || row == 3)
+                            draw = true;
+                    }
+
+                    // Drawing the character N
+                    else if (ch == 'N') {
+                        if (col == 0 || col == 4 ||
+                            col == row - 1)
+                            draw = true;
+                    }
+
+                    // Drawing the character R
+                    else if (ch == 'R') {
+                        if (col == 0 || row == 0 ||
+                            row == 3 || col == 4 && row < 3 ||
+                            (row > 3 && col == row - 1))
+                            draw = true;
+                    }
+
+                    // Drawing the character D
+                    else if (ch == 'D') {
+                        if (col == 0 ||
+                            ((row == 0 || row == 6) && col < 4) ||
+                            (col == 4 && row > 0 && row < 6))
+                            draw = true;
+                    }
+
+                    // Drawing the character S
+                    else if (ch == 'S') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            (col == 0 && row < 3 && row > 0) ||
+                            (col == 4 && row > 3 && row < 6))
+                            draw = true;
+                    }
+
+                    // Drawing the character Y
+                    else if (ch == 'Y') {
+                        if ((row < 3 && (col == 0 || col == 4)) ||
+                            (row == 3 && col == 2) ||
+                            (row > 3 && col == 2))
+                            draw = true;
+                    }
+
+                    // Drawing the character U
+                    else if (ch == 'U') {
+                        if ((col == 0 || col == 4) && row < 6)
+                            draw = true;
+                        if (row == 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character M
+                    else if (ch == 'M') {
+                        if (col == 0 || col == 4 ||
+                            (row == col && row < 3) ||
+                            (row + col == 4 && row < 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character P
+                    else if (ch == 'P') {
+                        if (col == 0 || row == 0 ||
+                            row == 3 || (col == 4 && row < 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character 0
+                    else if (ch == '0') {
+                        if ((row == 0 || row == 6) &&
+                            col > 0 && col < 4)
+                            draw = true;
+                        if ((col == 0 || col == 4) &&
+                            row > 0 && row < 6)
+                            draw = true;
+                    }
+
+                    // Drawing the character 1
+                    else if (ch == '1') {
+                        if (col == 2 || row == 6 ||
+                            (row == 1 && col == 1))
+                            draw = true;
+                    }
+
+                    // Drawing the character 2
+                    else if (ch == '2') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            (col == 4 && row < 3) ||
+                            (col == 0 && row > 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character 3
+                    else if (ch == '3') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            col == 4)
+                            draw = true;
+                    }
+
+                    // Drawing the character 4
+                    else if (ch == '4') {
+                        if (col == 4 || row == 3 ||
+                            (col == 0 && row < 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character 5
+                    else if (ch == '5') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            (col == 0 && row < 3) ||
+                            (col == 4 && row > 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character 6
+                    else if (ch == '6') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            col == 0 ||
+                            (col == 4 && row > 3))
+                            draw = true;
+                    }
+
+                    // Drawing the character 7
+                    else if (ch == '7') {
+                        if (row == 0 || col == 4)
+                            draw = true;
+                    }
+
+                    // Drawing the character 8
+                    else if (ch == '8') {
+                        if (row == 0 || row == 3 || row == 6 ||
+                            col == 0 || col == 4)
+                            draw = true;
+                    }
+
+                    // Drawing the character 9
+                    else if (ch == '9') {
+                        if (row == 0 || row == 3 ||
+                            col == 4 || (col == 0 && row < 3))
+                            draw = true;
+                    }
+
+                    if (draw) {
+
+                        int dy = 0;
+
+                        while (dy < size) {
+
+                            int dx = 0;
+
+                            while (dx < size) {
+
+                                int px = startX + col * size + dx;
+                                int py = y + row * size + dy;
+
+                                if (px >= 0 && px < p.W &&
+                                    py >= 0 && py < p.H) {
+
+                                    p.pic[py][px][0] = r;
+                                    p.pic[py][px][1] = g;
+                                    p.pic[py][px][2] = b;
+                                }
+
+                                dx++;
+                            }
+
+                            dy++;
+                        }
+                    }
+
+                    col++;
+                }
+
+                row++;
+            }
+        }
+
+        startX += 6 * size;
+        i++;
+    }
+}
+
+// Drawing a Shape
+void shape(Picture& p, char type,
+           int x1, int y1, int x2, int y2,
+           unsigned char r, unsigned char g,
+           unsigned char b) {
+
+    if (type == 'R') {
+        rectangle(p, x1, y1, x2, y2, r, g, b);
+    }
+
+    else if (type == 'L') {
+        line(p, x1, y1, x2, y2, r, g, b);
+    }
+
+    else if (type == 'O') {
+
+        int dx = x2 - x1;
+        int dy = y2 - y1;
+
+        int radius = (int)sqrt(dx * dx + dy * dy);
+
+        circle(p, x1, y1, radius, r, g, b);
+    }
+
+    else if (type == 'T') {
+        triangle(p, x1, y1, x2, y1,
+                 (x1 + x2) / 2, y2, r, g, b);
+    }
+
+    else if (type == 'A') {
+
+        int dx = x2 - x1;
+        int dy = y2 - y1;
+
+        int radius = (int)sqrt(dx * dx + dy * dy);
+
+        arc(p, x1, y1, radius, r, g, b);
+    }
+}
+
 int main() {
 
     img.W = 400;
@@ -442,6 +753,8 @@ int main() {
     cout << "M: Horizontal Mirror | V: Vertical Mirror\n";
 
     cout << "B: Border | F: Frame\n";
+
+    cout << "Y: Write HELLO Text\n";
 
     cout << "C: Clear Canvas | Q: Quit\n";
 
@@ -502,7 +815,7 @@ int main() {
         if (is_key_pressed('T')) tool = 'T';
         if (is_key_pressed('A')) tool = 'A';
 
-        // Step 3 keyboard controls
+        // keyboard controls
         if (is_key_pressed('S')) scale(img, 1.5);
         if (is_key_pressed('W')) stretch(img, 300, 200);
         if (is_key_pressed('X')) crop(img, 20, 20, 200, 150);
@@ -516,6 +829,12 @@ int main() {
 
         if (is_key_pressed('F')) {
             frame(img, 5, 180, 30, 30);
+        }
+
+        // Text on the canvas
+        if (is_key_pressed('Y')) {
+            text(img, 20, 20, "HELLO", 2,
+                 brush_r, brush_g, brush_b);
         }
 
         // Mouse click for save starting position
@@ -568,45 +887,14 @@ int main() {
             int end_x = pos.x;
             int end_y = pos.y;
 
-            if (tool == 'R') {
-                rectangle(img, start_x, start_y,
-                          end_x, end_y,
-                          brush_r, brush_g, brush_b);
-            }
+            // Drawing the selected shape
+            if (tool == 'R' || tool == 'O' ||
+                tool == 'L' || tool == 'T' ||
+                tool == 'A') {
 
-            if (tool == 'O') {
-
-                int dx = end_x - start_x;
-                int dy = end_y - start_y;
-
-                int radius = (int)sqrt(dx * dx + dy * dy);
-
-                circle(img, start_x, start_y, radius,
-                       brush_r, brush_g, brush_b);
-            }
-
-            if (tool == 'L') {
-                line(img, start_x, start_y,
-                     end_x, end_y,
-                     brush_r, brush_g, brush_b);
-            }
-
-            if (tool == 'T') {
-                triangle(img, start_x, start_y,
-                         end_x, start_y,
-                         (start_x + end_x) / 2, end_y,
-                         brush_r, brush_g, brush_b);
-            }
-
-            if (tool == 'A') {
-
-                int dx = end_x - start_x;
-                int dy = end_y - start_y;
-
-                int radius = (int)sqrt(dx * dx + dy * dy);
-
-                arc(img, start_x, start_y, radius,
-                    brush_r, brush_g, brush_b);
+                shape(img, tool, start_x, start_y,
+                      end_x, end_y,
+                      brush_r, brush_g, brush_b);
             }
 
             was_down = false;
