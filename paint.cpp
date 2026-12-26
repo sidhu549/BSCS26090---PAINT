@@ -172,7 +172,6 @@ void arc(Picture& p, int cx, int cy, int radius,
     }
 }
 
-// STEP 3: IMAGE TRANSFORMATIONS
 
 // Stretch image
 void stretch(Picture& p, int newW, int newH) {
